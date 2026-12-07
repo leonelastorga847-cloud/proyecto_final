@@ -81,6 +81,16 @@ Carga los datos iniciales:
 npm run seed
 ```
 
+## Pruebas
+
+```bash
+npm test
+```
+
+Las pruebas (`test/`, con `node --test`) no necesitan MongoDB ni `.env`: arrancan la app con
+sesiones en memoria y revisan las rutas públicas, las redirecciones a `/login`, los archivos
+estáticos, la página 404, que todas las vistas EJS compilen y las utilidades de fechas.
+
 El seed crea:
 
 - Usuario demo: `demo@demo.com / Demo1234`.
