@@ -30,7 +30,7 @@ function createApp({ sessionStore } = {}) {
         httpOnly: true,
         maxAge: 1000 * 60 * 60 * 4,
       },
-    })
+    }),
   );
 
   app.use((req, res, next) => {
@@ -50,7 +50,9 @@ function createApp({ sessionStore } = {}) {
   app.use('/prestamos', prestamoRoutes);
 
   app.use((req, res) => {
-    res.status(404).render('error', { title: 'Page not found', message: 'The requested page does not exist.' });
+    res
+      .status(404)
+      .render('error', { title: 'Page not found', message: 'The requested page does not exist.' });
   });
 
   return app;

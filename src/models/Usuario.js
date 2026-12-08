@@ -6,7 +6,7 @@ const usuarioSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     password_hash: { type: String, required: true },
   },
-  { timestamps: true, collection: 'usuarios' }
+  { timestamps: true, collection: 'usuarios' },
 );
 
 module.exports = mongoose.model('Usuario', usuarioSchema);

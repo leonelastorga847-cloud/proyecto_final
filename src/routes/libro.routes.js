@@ -23,7 +23,10 @@ router.post('/', async (req, res) => {
     req.session.flash = { type: 'success', message: 'Book created successfully.' };
     res.redirect('/libros');
   } catch (error) {
-    req.session.flash = { type: 'error', message: 'Could not save the book. Check required fields and unique ISBN.' };
+    req.session.flash = {
+      type: 'error',
+      message: 'Could not save the book. Check required fields and unique ISBN.',
+    };
     res.redirect('/libros/nuevo');
   }
 });
@@ -32,7 +35,9 @@ router.get('/:id', async (req, res) => {
   const libro = await Libro.findById(req.params.id);
 
   if (!libro) {
-    return res.status(404).render('error', { title: 'Book not found', message: 'The requested book does not exist.' });
+    return res
+      .status(404)
+      .render('error', { title: 'Book not found', message: 'The requested book does not exist.' });
   }
 
   const prestamos = await Prestamo.find({ libro_id: libro._id }).sort({ fecha_prestamo: -1 });
@@ -43,10 +48,17 @@ router.get('/:id/editar', async (req, res) => {
   const libro = await Libro.findById(req.params.id);
 
   if (!libro) {
-    return res.status(404).render('error', { title: 'Book not found', message: 'The requested book does not exist.' });
+    return res
+      .status(404)
+      .render('error', { title: 'Book not found', message: 'The requested book does not exist.' });
   }
 
-  res.render('libros/form', { title: 'Edit book', libro, action: `/libros/${libro._id}?_method=PUT`, method: 'POST' });
+  res.render('libros/form', {
+    title: 'Edit book',
+    libro,
+    action: `/libros/${libro._id}?_method=PUT`,
+    method: 'POST',
+  });
 });
 
 router.put('/:id', async (req, res) => {
