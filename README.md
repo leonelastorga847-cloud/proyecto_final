@@ -6,14 +6,14 @@ BiblioApp es una aplicacion web para administrar un catalogo de libros y sus pre
 
 El sistema permite registrar usuarios, iniciar sesion, administrar libros y administrar prestamos relacionados con libros mediante referencias `ObjectId`.
 
-| Area | Implementacion |
-| --- | --- |
-| Backend | Node.js, Express |
-| Base de datos | MongoDB Atlas 8.0.24 |
-| ODM | Mongoose |
-| Vistas | EJS |
-| Autenticacion | `express-session` + `bcrypt` |
-| Relacion | `prestamos.libro_id` referencia a `libros._id` |
+| Area          | Implementacion                                 |
+| ------------- | ---------------------------------------------- |
+| Backend       | Node.js, Express                               |
+| Base de datos | MongoDB Atlas 8.0.24                           |
+| ODM           | Mongoose                                       |
+| Vistas        | EJS                                            |
+| Autenticacion | `express-session` + `bcrypt`                   |
+| Relacion      | `prestamos.libro_id` referencia a `libros._id` |
 
 ## Funcionalidades
 
@@ -91,6 +91,17 @@ Las pruebas (`test/`, con `node --test`) no necesitan MongoDB ni `.env`: arranca
 sesiones en memoria y revisan las rutas públicas, las redirecciones a `/login`, los archivos
 estáticos, la página 404, que todas las vistas EJS compilen y las utilidades de fechas.
 
+Formato con [Prettier](https://prettier.io/): `npm run format` lo aplica y
+`npm run format:check` lo comprueba.
+
+### Integración continua
+
+En cada Pull Request, GitHub Actions (`.github/workflows/ci.yml`) instala las dependencias,
+comprueba el formato, corre las pruebas y busca secretos con gitleaks. Dependabot propone
+actualizaciones de dependencias y de acciones cada semana, y CodeRabbit revisa cada PR en
+español (`.coderabbit.yaml`). Para integrar en `main` hace falta un PR con el CI en verde y
+una aprobación humana.
+
 El seed crea:
 
 - Usuario demo: `demo@demo.com / Demo1234`.
@@ -119,51 +130,51 @@ http://localhost:3000
 
 ## Rutas
 
-| Ruta | Pagina | Acceso | Operacion |
-| --- | --- | --- | --- |
-| `/login` | Login | Publico | - |
-| `/register` | Registro | Publico | - |
-| `/dashboard` | Dashboard | Sesion | - |
-| `/libros` | Listado de libros | Sesion | Read |
-| `/libros/nuevo` | Nuevo libro | Sesion | Create |
-| `/libros/:id` | Detalle de libro | Sesion | Read |
-| `/libros/:id/editar` | Editar libro | Sesion | Update |
-| `/prestamos` | Listado de prestamos | Sesion | Read |
-| `/prestamos/nuevo` | Nuevo prestamo | Sesion | Create |
-| `/prestamos/:id/editar` | Editar prestamo | Sesion | Update |
-| Modal en listados | Confirmar eliminacion | Sesion | Delete |
+| Ruta                    | Pagina                | Acceso  | Operacion |
+| ----------------------- | --------------------- | ------- | --------- |
+| `/login`                | Login                 | Publico | -         |
+| `/register`             | Registro              | Publico | -         |
+| `/dashboard`            | Dashboard             | Sesion  | -         |
+| `/libros`               | Listado de libros     | Sesion  | Read      |
+| `/libros/nuevo`         | Nuevo libro           | Sesion  | Create    |
+| `/libros/:id`           | Detalle de libro      | Sesion  | Read      |
+| `/libros/:id/editar`    | Editar libro          | Sesion  | Update    |
+| `/prestamos`            | Listado de prestamos  | Sesion  | Read      |
+| `/prestamos/nuevo`      | Nuevo prestamo        | Sesion  | Create    |
+| `/prestamos/:id/editar` | Editar prestamo       | Sesion  | Update    |
+| Modal en listados       | Confirmar eliminacion | Sesion  | Delete    |
 
 ## Modelos
 
 ### Usuario
 
-| Campo | Tipo | Requerido | Nota |
-| --- | --- | --- | --- |
-| `nombre` | String | Si | Nombre del usuario |
-| `email` | String | Si | Unico |
-| `password_hash` | String | Si | Hash generado con `bcrypt` |
+| Campo           | Tipo   | Requerido | Nota                       |
+| --------------- | ------ | --------- | -------------------------- |
+| `nombre`        | String | Si        | Nombre del usuario         |
+| `email`         | String | Si        | Unico                      |
+| `password_hash` | String | Si        | Hash generado con `bcrypt` |
 
 ### Libro
 
-| Campo | Tipo | Requerido | Nota |
-| --- | --- | --- | --- |
-| `titulo` | String | Si | Titulo del libro |
-| `autor` | String | Si | Autor del libro |
-| `isbn` | String | Si | Unico |
-| `genero` | String | No | Genero literario |
-| `anio_publicacion` | Number | No | Ano de publicacion |
-| `ejemplares_disponibles` | Number | Si | Copias disponibles |
+| Campo                    | Tipo   | Requerido | Nota               |
+| ------------------------ | ------ | --------- | ------------------ |
+| `titulo`                 | String | Si        | Titulo del libro   |
+| `autor`                  | String | Si        | Autor del libro    |
+| `isbn`                   | String | Si        | Unico              |
+| `genero`                 | String | No        | Genero literario   |
+| `anio_publicacion`       | Number | No        | Ano de publicacion |
+| `ejemplares_disponibles` | Number | Si        | Copias disponibles |
 
 ### Prestamo
 
-| Campo | Tipo | Requerido | Nota |
-| --- | --- | --- | --- |
-| `libro_id` | ObjectId | Si | Referencia a `Libro` |
-| `lector_nombre` | String | Si | Nombre del lector |
-| `lector_email` | String | Si | Email del lector |
-| `fecha_prestamo` | Date | Si | Fecha de prestamo |
-| `fecha_devolucion` | Date | Si | Fecha de devolucion |
-| `estado` | String | Si | `Activo` o `Devuelto` |
+| Campo              | Tipo     | Requerido | Nota                  |
+| ------------------ | -------- | --------- | --------------------- |
+| `libro_id`         | ObjectId | Si        | Referencia a `Libro`  |
+| `lector_nombre`    | String   | Si        | Nombre del lector     |
+| `lector_email`     | String   | Si        | Email del lector      |
+| `fecha_prestamo`   | Date     | Si        | Fecha de prestamo     |
+| `fecha_devolucion` | Date     | Si        | Fecha de devolucion   |
+| `estado`           | String   | Si        | `Activo` o `Devuelto` |
 
 ## Relacion entre colecciones
 
@@ -195,8 +206,8 @@ email: { type: String, required: true, unique: true }
 Equivalente en MongoDB:
 
 ```js
-db.libros.createIndex({ isbn: 1 }, { unique: true })
-db.usuarios.createIndex({ email: 1 }, { unique: true })
+db.libros.createIndex({ isbn: 1 }, { unique: true });
+db.usuarios.createIndex({ email: 1 }, { unique: true });
 ```
 
 ## Checklist de entrega

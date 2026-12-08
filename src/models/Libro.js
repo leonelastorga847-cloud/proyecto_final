@@ -9,7 +9,7 @@ const libroSchema = new mongoose.Schema(
     anio_publicacion: { type: Number, min: 0 },
     ejemplares_disponibles: { type: Number, required: true, min: 0 },
   },
-  { timestamps: true, collection: 'libros' }
+  { timestamps: true, collection: 'libros' },
 );
 
 module.exports = mongoose.model('Libro', libroSchema);

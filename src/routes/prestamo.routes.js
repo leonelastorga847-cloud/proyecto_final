@@ -33,7 +33,7 @@ router.post('/', async (req, res) => {
     if (prestamoData.estado === 'Activo') {
       const libro = await Libro.findOneAndUpdate(
         { _id: prestamoData.libro_id, ejemplares_disponibles: { $gt: 0 } },
-        { $inc: { ejemplares_disponibles: -1 } }
+        { $inc: { ejemplares_disponibles: -1 } },
       );
 
       if (!libro) {
@@ -45,7 +45,10 @@ router.post('/', async (req, res) => {
     req.session.flash = { type: 'success', message: 'Loan created successfully.' };
     res.redirect('/prestamos');
   } catch (error) {
-    req.session.flash = { type: 'error', message: 'Could not save the loan. Check required fields.' };
+    req.session.flash = {
+      type: 'error',
+      message: 'Could not save the loan. Check required fields.',
+    };
     res.redirect('/prestamos/nuevo');
   }
 });
@@ -57,7 +60,9 @@ router.get('/:id/editar', async (req, res) => {
   ]);
 
   if (!prestamo) {
-    return res.status(404).render('error', { title: 'Loan not found', message: 'The requested loan does not exist.' });
+    return res
+      .status(404)
+      .render('error', { title: 'Loan not found', message: 'The requested loan does not exist.' });
   }
 
   res.render('prestamos/form', {
@@ -75,7 +80,10 @@ router.put('/:id', async (req, res) => {
     const current = await Prestamo.findById(req.params.id);
 
     if (!current) {
-      return res.status(404).render('error', { title: 'Loan not found', message: 'The requested loan does not exist.' });
+      return res.status(404).render('error', {
+        title: 'Loan not found',
+        message: 'The requested loan does not exist.',
+      });
     }
 
     const next = normalizePrestamo(req.body);
@@ -85,7 +93,7 @@ router.put('/:id', async (req, res) => {
     if (next.estado === 'Activo') {
       const libro = await Libro.findOneAndUpdate(
         { _id: next.libro_id, ejemplares_disponibles: { $gt: 0 } },
-        { $inc: { ejemplares_disponibles: -1 } }
+        { $inc: { ejemplares_disponibles: -1 } },
       );
 
       if (!libro) {

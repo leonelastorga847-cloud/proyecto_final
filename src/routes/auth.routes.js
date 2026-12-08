@@ -19,7 +19,11 @@ router.post('/login', redirectIfAuthenticated, async (req, res) => {
     return res.redirect('/login');
   }
 
-  req.session.usuario = { id: usuario._id.toString(), nombre: usuario.nombre, email: usuario.email };
+  req.session.usuario = {
+    id: usuario._id.toString(),
+    nombre: usuario.nombre,
+    email: usuario.email,
+  };
   res.redirect('/dashboard');
 });
 
@@ -55,7 +59,10 @@ router.post('/register', redirectIfAuthenticated, async (req, res) => {
     req.session.flash = { type: 'success', message: 'Account created. You can now sign in.' };
     res.redirect('/login');
   } catch (error) {
-    req.session.flash = { type: 'error', message: 'Could not create account. Check the fields and try again.' };
+    req.session.flash = {
+      type: 'error',
+      message: 'Could not create account. Check the fields and try again.',
+    };
     res.redirect('/register');
   }
 });
@@ -67,7 +74,9 @@ router.post('/logout', (req, res) => {
 });
 
 function normalizeEmail(email) {
-  return String(email || '').trim().toLowerCase();
+  return String(email || '')
+    .trim()
+    .toLowerCase();
 }
 
 module.exports = router;

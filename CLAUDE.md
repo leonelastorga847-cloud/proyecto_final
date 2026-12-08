@@ -19,6 +19,8 @@ vistas EJS, sesiones con `express-session` y contraseñas con `bcrypt`.
 
 - `npm ci` — instalar dependencias.
 - `npm test` — pruebas (`node --test`, carpeta `test/`). No necesitan MongoDB ni `.env`.
+- `npm run format` — formatea con Prettier (`.prettierrc.json`); `npm run format:check` lo
+  comprueba sin cambiar nada. El CI falla si el formato no coincide.
 - `npm start` / `npm run dev` — necesitan `MONGODB_URI` en `.env`; no se usan para verificar cambios.
 
 ## Convenciones
@@ -35,5 +37,6 @@ vistas EJS, sesiones con `express-session` y contraseñas con `bcrypt`.
   salvo que la tarea lo pida expresamente.
 - No leas ni crees `.env`, no agregues dependencias y no toques `package.json`/`package-lock.json`
   salvo que la tarea lo pida.
-- Antes de terminar, ejecuta `npm test` y deja las pruebas en verde. Si cambias una vista o
+- No toques `.github/`, `.coderabbit.yaml` ni la configuración de Prettier.
+- Antes de terminar, ejecuta `npm run format` y después `npm test`, y deja las pruebas en verde. Si cambias una vista o
   una ruta pública, agrega o ajusta la prueba correspondiente en `test/`.

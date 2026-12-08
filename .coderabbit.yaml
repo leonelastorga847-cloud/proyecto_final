@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-ES
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: [main]
+  path_instructions:
+    - path: 'src/routes/**'
+      instructions: >-
+        Revisa con rigor: validación de entradas, que cada ruta privada use el middleware de
+        autenticación, que un usuario no pueda leer ni cambiar préstamos de otro, manejo de
+        errores sin filtrar detalles internos y consultas de Mongoose sin inyección de operadores.
+    - path: 'src/middleware/**'
+      instructions: >-
+        Es la autenticación de la app. Cualquier cambio que debilite la sesión o el control de
+        acceso es un problema crítico.
+    - path: 'src/models/**'
+      instructions: >-
+        Revisa validaciones, índices y compatibilidad con los datos existentes. Un cambio de
+        esquema sin migración o sin actualizar src/seed.js es importante.
+    - path: 'src/views/**/*.ejs'
+      instructions: >-
+        Busca XSS: datos del usuario solo con <%= %>; <%- %> solo para partials. Revisa
+        accesibilidad básica (labels, alt, contraste).
+    - path: 'public/**'
+      instructions: >-
+        Estilos solo en public/styles.css reutilizando las variables de :root. Señala colores
+        o tamaños repetidos que deberían ser variables.
+    - path: 'test/**'
+      instructions: >-
+        Comprueba que las pruebas verifiquen el comportamiento pedido y que no se hayan
+        debilitado o borrado pruebas existentes.
+  tools:
+    gitleaks:
+      enabled: true
+chat:
+  auto_reply: true
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - CLAUDE.md

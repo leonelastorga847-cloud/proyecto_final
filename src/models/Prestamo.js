@@ -9,7 +9,7 @@ const prestamoSchema = new mongoose.Schema(
     fecha_devolucion: { type: Date, required: true },
     estado: { type: String, required: true, enum: ['Activo', 'Devuelto'], default: 'Activo' },
   },
-  { timestamps: true, collection: 'prestamos' }
+  { timestamps: true, collection: 'prestamos' },
 );
 
 module.exports = mongoose.model('Prestamo', prestamoSchema);
