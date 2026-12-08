@@ -61,6 +61,14 @@ test('static files are served from public/', async () => {
   assert.equal(js.status, 200);
 });
 
+for (const path of ['/login', '/no-such-page']) {
+  test(`${path} shows the current year in the footer`, async () => {
+    const res = await get(path);
+    const expected = `© ${new Date().getFullYear()} BiblioApp`;
+    assert.ok((await res.text()).includes(expected));
+  });
+}
+
 test('unknown pages render the 404 view', async () => {
   const res = await get('/no-such-page');
   assert.equal(res.status, 404);
