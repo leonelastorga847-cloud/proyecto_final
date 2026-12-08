@@ -239,3 +239,5 @@ Comando de inicio:
 ```bash
 npm start
 ```
+
+<!-- prueba de la Fase 8: Merge sin aprobación -->
