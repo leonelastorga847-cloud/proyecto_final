@@ -81,6 +81,13 @@ Carga los datos iniciales:
 npm run seed
 ```
 
+## Cómo correr las pruebas
+
+- Instala las dependencias con `npm install` (una sola vez, desde la raíz del proyecto).
+- Ejecuta las pruebas con `npm test`.
+- No hace falta MongoDB ni `.env`: las pruebas usan sesiones en memoria.
+- Si todo pasa, `node --test` muestra un resumen con `fail 0`.
+
 ## Pruebas
 
 ```bash
