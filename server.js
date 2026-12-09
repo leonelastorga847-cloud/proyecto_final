@@ -1,4 +1,5 @@
-const MongoStore = require('connect-mongo');
+// connect-mongo 6 exporta la clase con nombre (ya no como módulo por defecto).
+const { MongoStore } = require('connect-mongo');
 require('dotenv').config();
 
 const { connectDb } = require('./src/config/db');
